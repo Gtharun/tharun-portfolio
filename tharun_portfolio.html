@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G Tharun Sai — Customer Success Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F2027;
+    --ink-2:#16323B;
+    --paper:#EDEAE1;
+    --paper-dim:#C9C4B4;
+    --gold:#D4A24C;
+    --gold-dim:#8C7139;
+    --line:rgba(237,234,225,0.14);
+    --line-strong:rgba(237,234,225,0.28);
+    --good:#7FA98B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold); color:var(--ink);}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+  a{color:inherit;}
+
+  /* ---------- background texture ---------- */
+  .grid-bg{
+    position:fixed; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, black 40%, transparent 90%);
+    opacity:0.5;
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(15,32,39,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .nav-mark{font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.06em; color:var(--gold);}
+  .nav-links{display:flex; gap:28px; list-style:none; font-size:14px; color:var(--paper-dim);}
+  .nav-links a{text-decoration:none; transition:color .2s;}
+  .nav-links a:hover{color:var(--paper);}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  /* ---------- hero ---------- */
+  header.hero{padding:96px 0 64px; position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--gold-dim); display:inline-block;}
+  h1.name{
+    font-family:'Newsreader', serif; font-weight:500; font-style:italic;
+    font-size:clamp(42px, 7vw, 76px); line-height:1.02; letter-spacing:-0.01em; color:var(--paper);
+  }
+  h1.name em{font-style:normal; color:var(--gold);}
+  .role-line{
+    font-family:'IBM Plex Mono', monospace; font-size:15px; color:var(--paper-dim);
+    margin-top:20px; letter-spacing:0.02em;
+  }
+  .lede{max-width:620px; margin-top:26px; font-size:17px; color:var(--paper-dim); line-height:1.7;}
+  .hero-actions{display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.03em;
+    padding:12px 22px; border-radius:2px; text-decoration:none; transition:all .2s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-solid{background:var(--gold); color:var(--ink); font-weight:500;}
+  .btn-solid:hover{background:#e5b665;}
+  .btn-ghost{border:1px solid var(--line-strong); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+
+  /* signature: self-drawing renewal curve */
+  .chart-wrap{margin-top:60px; border-top:1px solid var(--line); padding-top:28px;}
+  .chart-caption{display:flex; justify-content:space-between; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--paper-dim); margin-bottom:6px; letter-spacing:0.04em;}
+  .chart-caption .num{color:var(--gold);}
+  svg#curve{width:100%; height:auto; display:block;}
+  .curve-path{fill:none; stroke:var(--gold); stroke-width:2; stroke-dasharray:900; stroke-dashoffset:900; animation:draw 2.4s ease forwards .4s;}
+  .curve-fill{opacity:0; animation:fadein 1.5s ease forwards 1.6s;}
+  .curve-dot{opacity:0; animation:fadein .6s ease forwards;}
+  .baseline{stroke:var(--line-strong); stroke-width:1;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes fadein{to{opacity:1;}}
+
+  /* ---------- kpi strip ---------- */
+  section.kpis{padding:8px 0 72px;}
+  .kpi-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .kpi-card{background:var(--ink); padding:26px 22px;}
+  .kpi-num{font-family:'Newsreader', serif; font-size:34px; color:var(--gold); font-weight:500;}
+  .kpi-label{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--paper-dim); margin-top:8px; letter-spacing:0.03em; text-transform:uppercase;}
+  @media (max-width:760px){ .kpi-grid{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- section shell ---------- */
+  section{padding:80px 0;}
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:44px;}
+  .section-tag{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--gold-dim); letter-spacing:0.08em;}
+  h2{font-family:'Newsreader', serif; font-size:clamp(26px,3.4vw,36px); font-weight:500; font-style:italic; color:var(--paper);}
+  .rule{height:1px; background:var(--line); flex:1;}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative; padding-left:28px; border-left:1px solid var(--line-strong);}
+  .tl-item{position:relative; padding-bottom:44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{position:absolute; left:-33px; top:4px; width:9px; height:9px; border-radius:50%; background:var(--ink); border:2px solid var(--gold);}
+  .tl-item.current .tl-dot{background:var(--gold);}
+  .tl-period{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--gold); letter-spacing:0.03em;}
+  .tl-role{font-family:'Newsreader', serif; font-size:21px; margin-top:6px; color:var(--paper);}
+  .tl-org{color:var(--paper-dim); font-size:14.5px; margin-top:2px;}
+  .tl-points{margin-top:14px; padding-left:18px; color:var(--paper-dim); font-size:14.5px; line-height:1.75;}
+  .tl-points li{margin-bottom:6px;}
+  .tl-points li::marker{color:var(--gold-dim);}
+
+  /* ---------- expertise ---------- */
+  .exp-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .exp-card{background:var(--ink); padding:28px 30px;}
+  .exp-card h3{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--gold); letter-spacing:0.04em; margin-bottom:14px; text-transform:uppercase;}
+  .exp-card p{color:var(--paper-dim); font-size:14.5px; line-height:1.75;}
+  @media (max-width:700px){ .exp-grid{grid-template-columns:1fr;} }
+
+  /* ---------- certifications ---------- */
+  .cert-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .cert{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--paper);
+    border:1px solid var(--line-strong); padding:9px 16px; border-radius:20px; letter-spacing:0.02em;
+  }
+
+  /* ---------- connect / socials ---------- */
+  .connect-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .social-card{background:var(--ink); padding:30px; text-decoration:none; transition:background .2s; display:block;}
+  .social-card:hover{background:var(--ink-2);}
+  .social-plat{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--gold-dim); letter-spacing:0.08em; text-transform:uppercase;}
+  .social-handle{font-family:'Newsreader', serif; font-size:22px; margin-top:10px; color:var(--paper);}
+  .social-note{font-size:13px; color:var(--paper-dim); margin-top:8px;}
+  @media (max-width:760px){ .connect-grid{grid-template-columns:1fr;} }
+
+  /* ---------- favorites / blog space ---------- */
+  .favorites-intro{color:var(--paper-dim); font-size:15px; max-width:640px; margin-bottom:36px;}
+  .fav-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:44px;}
+  .fav-card{background:var(--ink); padding:26px 28px;}
+  .fav-status{font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--good); border:1px solid rgba(127,169,139,0.4); padding:3px 9px; border-radius:10px; display:inline-block;}
+  .fav-card h4{font-family:'Newsreader', serif; font-size:19px; margin-top:14px; color:var(--paper);}
+  .fav-card .fav-desc{font-size:13.5px; color:var(--paper-dim); margin-top:8px; line-height:1.65;}
+  .fav-card .fav-slot{margin-top:14px; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--gold-dim); border-top:1px dashed var(--line-strong); padding-top:12px;}
+  @media (max-width:700px){ .fav-grid{grid-template-columns:1fr;} }
+
+  .draft-note{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--gold-dim);
+    letter-spacing:0.04em; text-transform:uppercase; margin-bottom:10px; display:block;
+  }
+  .post{border:1px solid var(--line); padding:28px 30px; margin-bottom:18px;}
+  .post h4{font-family:'Newsreader', serif; font-size:20px; color:var(--paper); margin-bottom:10px;}
+  .post p{color:var(--paper-dim); font-size:14.5px; line-height:1.75;}
+  .post-tag{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--paper-dim); margin-top:14px; display:block;}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line); padding:44px 0; }
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  footer p{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim);}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">G·THARUN·SAI</div>
+    <ul class="nav-links">
+      <li><a href="#timeline">Experience</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#favorites">Favorites</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Hyderabad, India — Open to Head of CS / Director / VP mandates</div>
+    <h1 class="name">G Tharun Sai<br><em>Customer Success, built to scale.</em></h1>
+    <div class="role-line">Head of Customer Success · Sr. Customer Success Manager · Global SaaS Client Operations</div>
+    <p class="lede">15+ years standing up Customer Success functions from zero across the US, EMEA, and APAC —
+      turning usage and adoption data into executive-ready insight, and building the health-scoring, playbooks,
+      and AI-enabled workflows that let a CS org scale without losing quality.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="mailto:tharunsai@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="#timeline">See the track record</a>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-caption">
+        <span>GROSS RENEWAL RATE, REPRESENTATIVE PORTFOLIO</span>
+        <span class="num">110%</span>
+      </div>
+      <svg id="curve" viewBox="0 0 1000 180" preserveAspectRatio="none">
+        <line class="baseline" x1="0" y1="140" x2="1000" y2="140"/>
+        <line class="baseline" x1="0" y1="80" x2="1000" y2="80"/>
+        <path class="curve-fill" d="M0,140 C120,138 180,120 260,110 C360,98 420,60 520,52 C640,43 720,30 820,22 C900,17 950,12 1000,10 L1000,180 L0,180 Z" fill="url(#g1)"/>
+        <path class="curve-path" d="M0,140 C120,138 180,120 260,110 C360,98 420,60 520,52 C640,43 720,30 820,22 C900,17 950,12 1000,10"/>
+        <circle class="curve-dot" style="animation-delay:2.4s" cx="1000" cy="10" r="4.5" fill="#D4A24C"/>
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D4A24C" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#D4A24C" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="kpis">
+  <div class="wrap">
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-num">110%</div><div class="kpi-label">Gross renewal rate</div></div>
+      <div class="kpi-card"><div class="kpi-num">50%</div><div class="kpi-label">Faster time-to-value</div></div>
+      <div class="kpi-card"><div class="kpi-num">15%</div><div class="kpi-label">Churn reduction</div></div>
+      <div class="kpi-card"><div class="kpi-num">6</div><div class="kpi-label">CS teams built from zero</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="section-head"><span class="section-tag">01 — CAREER</span><div class="rule"></div><h2>Where the track record comes from</h2></div>
+    <div class="timeline">
+
+      <div class="tl-item current reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">MAR 2024 — PRESENT</div>
+        <div class="tl-role">Customer Success Manager, Global Data &amp; Insights Enablement</div>
+        <div class="tl-org">Cognizant Technology Solutions (client: LiveRamp)</div>
+        <ul class="tl-points">
+          <li>Manages a portfolio of enterprise SaaS clients, turning onboarding, usage, and activation data into insight that contributed to a 110% gross renewal rate.</li>
+          <li>Built standardized insight templates and repeatable enablement workflows adopted across US, EMEA, and APAC.</li>
+          <li>Delivers data-driven executive narratives and QBRs to global stakeholders.</li>
+          <li>Partners with Product and Engineering to close the loop between customer feedback and the roadmap.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">AUG 2019 — APR 2023</div>
+        <div class="tl-role">Head of Customer Success | Senior CSM | Technical Account Manager</div>
+        <div class="tl-org">Coherent · Hubstream · Quixy (engaged via Deel EOR)</div>
+        <ul class="tl-points">
+          <li>Built and led 6 Customer Success teams from the ground up — hiring, training, and developing analysts into senior CSM and team-lead roles.</li>
+          <li>Drove an 80% increase in customer satisfaction and cut onboarding time by 50%.</li>
+          <li>Ran churn-reduction programs on usage and health metrics, reducing attrition by 15%.</li>
+          <li>Built value-realization dashboards surfacing adoption gaps and expansion opportunities.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">SEP 2018 — AUG 2019</div>
+        <div class="tl-role">Senior Customer Success Consultant</div>
+        <div class="tl-org">Zenoti</div>
+        <ul class="tl-points">
+          <li>Led adoption and implementation of Zenoti's SaaS platform for spa and salon clients, improving global adoption by 20%.</li>
+          <li>Configured the platform to customer-specific workflows and led enablement training.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">OCT 2016 — JUL 2018</div>
+        <div class="tl-role">Customer Success / Support Operations Analyst</div>
+        <div class="tl-org">Gainsight</div>
+        <ul class="tl-points">
+          <li>Used product usage data to increase feature utilization and cut support ticket volume by 30%.</li>
+          <li>Configured Salesforce-integrated insight dashboards for global enterprise clients.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">FEB 2012 — OCT 2016</div>
+        <div class="tl-role">Consultant / Business Analyst</div>
+        <div class="tl-org">Oakton</div>
+        <ul class="tl-points">
+          <li>Administered Sitecore and Salesforce for stable delivery of client pilot programs.</li>
+          <li>Reported on key metrics to inform stakeholder decisions across global implementations.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">FEB 2010 — FEB 2012</div>
+        <div class="tl-role">Remote Support &amp; Operations Specialist</div>
+        <div class="tl-org">IBM</div>
+        <ul class="tl-points">
+          <li>SME, Quality Analyst, and Critical Incident Coordinator across 50+ globally administered applications.</li>
+          <li>Recognized as Role Model of the Year, 2012.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="wrap">
+    <div class="section-head"><span class="section-tag">02 — CAPABILITIES</span><div class="rule"></div><h2>Areas of expertise</h2></div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <h3>CS Leadership &amp; Strategy</h3>
+        <p>Org design &amp; build-out, team leadership &amp; coaching, global stakeholder management (US/EMEA/APAC), executive &amp; board-level communication, change management.</p>
+      </div>
+      <div class="exp-card">
+        <h3>Lifecycle &amp; Growth</h3>
+        <p>Onboarding &amp; implementation, adoption &amp; value realization, renewal &amp; retention, NRR/GRR, upsell &amp; cross-sell strategy, churn reduction, QBRs &amp; customer advisory boards.</p>
+      </div>
+      <div class="exp-card">
+        <h3>Data, Insights &amp; Reporting</h3>
+        <p>Customer health scoring, SQL, Tableau, Power BI, Salesforce reporting, KPI &amp; metrics design, data storytelling &amp; executive narratives.</p>
+      </div>
+      <div class="exp-card">
+        <h3>Process, AI &amp; Technology</h3>
+        <p>Process optimization, workflow standardization, AI &amp; automation-enabled workflows, scaled enablement &amp; playbook development, SaaS implementation.</p>
+      </div>
+    </div>
+
+    <div style="height:40px"></div>
+    <div class="section-head"><span class="section-tag">PLATFORMS</span><div class="rule"></div></div>
+    <div class="cert-row" style="margin-bottom:44px;">
+      <span class="cert">Salesforce</span><span class="cert">Gainsight</span><span class="cert">HubSpot</span>
+      <span class="cert">Sitecore</span><span class="cert">JIRA</span><span class="cert">Confluence</span>
+      <span class="cert">Slack</span><span class="cert">Userguiding</span><span class="cert">Tribe</span>
+    </div>
+
+    <div class="section-head"><span class="section-tag">CERTIFICATIONS</span><div class="rule"></div></div>
+    <div class="cert-row">
+      <span class="cert">Salesforce SFDC Admin</span><span class="cert">Certified CSM</span>
+      <span class="cert">Gainsight Admin</span><span class="cert">ITIL V3</span><span class="cert">CBAP V3</span>
+      <span class="cert">Six Sigma (Orange Belt)</span><span class="cert">Sitecore Admin</span>
+      <span class="cert">HubSpot Admin</span><span class="cert">Userguiding Admin</span><span class="cert">Tribe Admin</span>
+    </div>
+  </div>
+</section>
+
+<section id="favorites">
+  <div class="wrap">
+    <div class="section-head"><span class="section-tag">03 — OFF THE CLOCK</span><div class="rule"></div><h2>Tools &amp; things worth sharing</h2></div>
+    <p class="favorites-intro">A small, low-maintenance corner for the free and open-source tools I actually use, plus
+      occasional write-ups. Nothing here needs a subscription or a login I don't control myself.</p>
+
+    <div class="fav-grid">
+      <div class="fav-card">
+        <span class="fav-status">Slot open</span>
+        <h4>Favorite app #1</h4>
+        <p class="fav-desc">Reserved for a tool you use daily — productivity, music, health, whatever earns the spot.</p>
+        <div class="fav-slot">→ add name + link here</div>
+      </div>
+      <div class="fav-card">
+        <span class="fav-status">Slot open</span>
+        <h4>Favorite app #2</h4>
+        <p class="fav-desc">Reserved for a second pick. Keep it to things you'd genuinely recommend to a colleague.</p>
+        <div class="fav-slot">→ add name + link here</div>
+      </div>
+      <div class="fav-card">
+        <span class="fav-status">Slot open</span>
+        <h4>Favorite app #3</h4>
+        <p class="fav-desc">A third slot for anything niche — a Chrome extension, a CLI tool, a weekend hobby app.</p>
+        <div class="fav-slot">→ add name + link here</div>
+      </div>
+      <div class="fav-card">
+        <span class="fav-status">Slot open</span>
+        <h4>Favorite app #4</h4>
+        <p class="fav-desc">Last open slot. Swap any of these out any time — they're just placeholders.</p>
+        <div class="fav-slot">→ add name + link here</div>
+      </div>
+    </div>
+
+    <div class="section-head"><span class="section-tag">DRAFT POSTS</span><div class="rule"></div></div>
+    <p class="favorites-intro" style="margin-bottom:24px;">
+      Two example posts in your voice, written as placeholders — review, rewrite, or delete before publishing.
+      Both point at free, open-source projects with active communities, so there's nothing to buy and little to maintain.
+    </p>
+
+    <div class="post">
+      <span class="draft-note">Draft — gesture &amp; sound</span>
+      <h4>Turning hand gestures into sound, for free</h4>
+      <p>I've been messing around with webcam-based gesture instruments in spare evenings — the idea of controlling
+        pitch and texture with hand position instead of a keyboard is a nice change of pace from dashboards all day.
+        Two open-source starting points worth a look: <strong>Leimma / Webcam Theremin</strong>-style projects built
+        on Google's open MediaPipe hand-tracking, and <strong>Hertz</strong>, a browser-based visual synth that maps
+        motion to sound with no install required. Both run entirely in a browser tab, cost nothing, and don't need an
+        account to try.</p>
+      <span class="post-tag">Placeholder — swap in your own experience once you've tried one</span>
+    </div>
+
+    <div class="post">
+      <span class="draft-note">Draft — quiet productivity</span>
+      <h4>The open-source stack I'd actually recommend</h4>
+      <p>Most "productivity stack" posts are a pitch for a paid tool. This isn't that. A short list of things that
+        are free, open-source, and don't ask much of you to keep running — a note-taking app that saves to plain
+        markdown files instead of a proprietary format, a habit tracker that lives in a spreadsheet, and a
+        self-hosted RSS reader for the blogs actually worth reading.</p>
+      <span class="post-tag">Placeholder — name the specific tools once you've picked them</span>
+    </div>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="wrap">
+    <div class="section-head"><span class="section-tag">04 — CONNECT</span><div class="rule"></div><h2>Find me elsewhere</h2></div>
+    <div class="connect-grid">
+      <a class="social-card" href="https://www.linkedin.com/in/gtharun/" target="_blank" rel="noopener">
+        <div class="social-plat">LinkedIn</div>
+        <div class="social-handle">/in/gtharun</div>
+        <div class="social-note">Career history, recommendations, and professional updates.</div>
+      </a>
+      <a class="social-card" href="https://www.instagram.com/g.tharun.sai/" target="_blank" rel="noopener">
+        <div class="social-plat">Instagram</div>
+        <div class="social-handle">@g.tharun.sai</div>
+        <div class="social-note">Life outside the dashboards.</div>
+      </a>
+      <a class="social-card" href="https://www.facebook.com/gtharun" target="_blank" rel="noopener">
+        <div class="social-plat">Facebook</div>
+        <div class="social-handle">gtharun</div>
+        <div class="social-note">Keep in touch.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>G THARUN SAI — HYDERABAD, INDIA</p>
+    <p><a href="mailto:tharunsai@gmail.com">tharunsai@gmail.com</a> · +91 9059519628</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
